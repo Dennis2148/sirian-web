@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sirian Construction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f8f9fa; color: #222; }
+    nav { background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 50; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+    .flex { display: flex; align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .space-x-8 > * + * { margin-left: 2rem; }
+    .font-bold { font-weight: bold; }
+    .text-xl { font-size: 1.25rem; }
+    .h-10 { height: 2.5rem; }
+    .w-10 { width: 2.5rem; }
+    .main-content { min-height: 60vh; }
+    .footer { background: #222; color: #fff; padding: 3rem 0; }
+    .footer .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .footer h3 { font-weight: bold; margin-bottom: 1rem; }
+    .footer ul { list-style: none; padding: 0; }
+    .footer li { margin-bottom: 0.5rem; }
+    .footer .border-t { border-top: 1px solid #444; margin-top: 2rem; padding-top: 2rem; }
+    .hero { background: url('https://github.com/Dennis2148/sirian-web-imgs/blob/main/Home-img.jpeg?raw=true') center/cover no-repeat; color: #fff; text-align: center; padding: 6rem 1rem 4rem 1rem; position: relative; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.5); z-index: 0; }
+    .hero-content { position: relative; z-index: 1; }
+    .btn, .tab-btn, nav button {
+      background: #007bff;
+      color: #fff;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      margin-bottom: 0.5rem;
+    }
+    .btn:hover, .tab-btn:hover, nav button:hover {
+      background: #0056b3;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .tab-btn {
+      background: #eee;
+      color: #222;
+      padding: 0.75rem 2rem;
+      margin-bottom: 0;
+    }
+    .tab-btn.active, .tab-btn.active:hover {
+      background: #007bff;
+      color: #fff;
+    }
+    nav button {
+      background: transparent;
+      color: #222;
+      font-weight: bold;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav button.active, nav button:focus {
+      background: #007bff;
+      color: #fff;
+    }
+    .stats { display: flex; flex-wrap: wrap; justify-content: space-around; background: #e9ecef; padding: 2rem 0; }
+    .stat { text-align: center; flex: 1 1 200px; margin: 1rem 0; }
+    .stat .number { font-size: 2rem; font-weight: bold; color: #007bff; }
+    .services, .projects, .team, .feedback, .updates, .contact, .about{ 
+      padding: 4rem 1rem;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+    .services.bg, .projects.bg, .team.bg, .feedback.bg, .updates.bg, .contact.bg, .about.bg {
+      /* Example: background-image: url('your-image.jpg'); */
+      background-image: url("128015.jpg");
+      
+    }
+    
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .card { background: #fff; border: 1px solid #eee; border-radius: 1rem; padding: 2rem; transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.10); transform: translateY(-4px) scale(1.01);}
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+    .project-img {
+      width: 100%;
+      max-width: 320px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+      background: #eee;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Hamburger styles */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      cursor: pointer;
+      margin-left: 1rem;
+    }
+    .hamburger span {
+      height: 3px;
+      width: 100%;
+      background: #222;
+      margin: 3px 0;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    /* Responsive styles */
+    @media (max-width: 900px) {
+      .footer .grid { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .stats { flex-direction: column; }
+    }
+    @media (max-width: 700px) {
+      .container { padding: 0 0.5rem; }
+      nav .flex.space-x-8 {
+        display: none;
+        flex-direction: column;
+        background: #fff;
+        position: absolute;
+        top: 4rem;
+        right: 0;
+        width: 100%;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        z-index: 100;
+      }
+      nav .flex.space-x-8.open {
+        display: flex;
+      }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .footer .grid { grid-template-columns: 1fr; }
+      .services, .projects, .team, .feedback, .updates, .contact, .about { padding: 2rem 0.5rem; }
+      .hero { padding: 3rem 0.5rem 2rem 0.5rem; }
+      .project-img { max-width: 100%; height: 140px; }
+    }
+    .portrait-image {
+      width: 280px;
+      height: 430px;
+      position: relative;
+      
+    }
+    .h-8.w-8 {
+      height: 8rem;
+      width: 8rem;
+      border-radius: 4rem;
+    }
+    .h-10.w-10{
+      height: 6rem;
+      width: 6rem;
+      border-radius: 3rem;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container flex justify-between" style="height: 4rem; position: relative;">
+      <div class="flex">
+        <img src="https://github.com/Dennis2148/sirian-web-imgs/blob/main/3D%20LOGO.png?raw=true" alt="Sirian Logo" class="h-10 w-10" style="margin-right: 1rem;">
+        <span class="font-bold text-xl">Sirian Architectural</span>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Open navigation" tabindex="0">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="flex space-x-8" id="nav-links">
+        <button onclick="showPage('home')" id="nav-home">Home</button>
+        <button onclick="showPage('about')" id="nav-about">About</button>
+        <button onclick="showPage('services')" id="nav-services">Services</button>
+        <button onclick="showPage('projects')" id="nav-projects">Projects</button>
+        <button onclick="showPage('team')" id="nav-team">Team</button>
+        <button onclick="showPage('feedback')" id="nav-feedback">Feedback</button>
+        <button onclick="showPage('updates')" id="nav-updates">Updates</button>
+        <button onclick="showPage('contact')" id="nav-contact">Contact</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+    <!-- Content will be injected here by JavaScript -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="flex" style="align-items:center; margin-bottom:1rem;">
+            <img src="https://github.com/Dennis2148/sirian-web-imgs/blob/main/3D%20LOGO.png?raw=true" alt="Sirian Logo" class="h-8 w-8" style="margin-right:0.5rem;">
+            <span class="font-bold">Sirian Architectural</span>
+          </div>
+          <p class="text-sm">Your Vision, Our Architectural Mastery.</p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li>Architectural Design</li>
+            <li>Structural design</li>
+            <li>Civil works consultation</li>
+            <li>Quotation</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <ul>
+            <li>Residential</li>
+            <li>Commercial</li>
+            <li>Industrial</li>
+            <li>Renovation</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li>📞 + 254-757-958-097</li>
+            <li>📧 kanziianmasai@gmail.com</li>
+            <li>📍 123 Construction Ave</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t" style="text-align:center; margin-top:2rem;">
+        <p>&copy; 2025 Sirian Architectural & Consultant Company. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+    });
+    hamburger.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') navLinks.classList.toggle('open');
+    });
+
+    // Highlight active nav button
+    function setActiveNav(page) {
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+      const navBtn = document.getElementById('nav-' + page);
+      if (navBtn) navBtn.classList.add('active');
+    }
+
+    // Set background image for each section
+    function setSectionBg(sectionClass, imageUrl) {
+      const section = document.querySelector('.' + sectionClass);
+      if (section && imageUrl) {
+        section.style.backgroundImage = `url('${imageUrl}')`;
+        section.classList.add('bg');
+      }
+    }
+
+    // Simple page rendering logic
+    function showPage(page) {
+      navLinks.classList.remove('open');
+      setActiveNav(page);
+      const main = document.getElementById('main-content');
+      let bgImage = '';
+      if (page === 'home') {
+        main.innerHTML = `
+          <section class="hero">
+            <div class="hero-content">
+              <h1 class="text-5xl font-bold mb-6">Your Vision, Our Architectural Mastery.</h1>
+              <h2 class="text-2xl mb-4">Sirian Architectural Designs & Consultant Company</h2>
+              <p class="text-xl mb-8">Your project’s success starts with our meticulous design approach.</p>
+              <a href="#contact-form"><button class="btn">Get Started</button></a>
+            </div>
+          </section>
+          <section class="stats">
+            <div class="stat">
+              <div class="number">150+</div>
+              <div>Projects Completed</div>
+            </div>
+            <div class="stat">
+              <div class="number">15+</div>
+              <div>Years Experience</div>
+            </div>
+            <div class="stat">
+              <div class="number">200+</div>
+              <div>Happy Clients</div>
+            </div>
+            <div class="stat">
+              <div class="number">25+</div>
+              <div>Awards Won</div>
+            </div>
+          </section>
+          <section class="services">
+            <h2 class="text-4xl font-bold text-center mb-12">Our Services</h2>
+            <div class="grid-3">
+              <div class="card">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-xl font-semibold mb-4">Architectural Design</h3>
+                <p>Complete architectural design services from concept to construction documents, including 3D modeling and visualization.</p>
+              </div>
+              <div class="card">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-xl font-semibold mb-4">Structural design</h3>
+                <p>Full project management services ensuring timely delivery, quality control, and budget management.</p>
+              </div>
+              <div class="card">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-xl font-semibold mb-4">Civil works consultation</h3>
+                <p>Professional interior design services creating functional and aesthetically pleasing spaces.</p>
+              </div>
+              <div class="card">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-xl font-semibold mb-4">Quotation</h3>
+                <p>Professional interior design services creating functional and aesthetically pleasing spaces.</p>
+              </div>
+            </div>
+          </section>
+        `;
+        setTimeout(() => setSectionBg('services', 'services-bg.jpg'), 0); // Example background
+      } else if (page === 'about') {
+        main.innerHTML = `
+          <section class="about">
+            <h1 class="text-4xl font-bold text-center mb-12">About Sirian Construction</h1>
+            <div style="max-width:900px;margin:0 auto;">
+              <h2 class="text-2xl font-semibold mb-6">Our Story</h2>
+              <p>At Sirian Architectural Design and Consultant Company, we believe architecture is more than just buildings — it’s the art of shaping spaces that inspire, function, and endure. Founded with a passion for creativity and precision, we set out to bridge the gap between visionary design and practical execution.</p>
+              <p>
+                From the earliest concept sketches to the final detailed drawings, we approach every project with the same dedication: to transform ideas into living, breathing spaces that reflect our clients’ needs and aspirations. Our expertise in architectural design forms the heart of what we do — whether it’s crafting elegant residential homes, bold commercial developments, or innovative public spaces, we blend artistry, functionality, and sustainability in every plan we create.
+
+                Beyond architecture, our services extend to structural design, civil works consultation, and professional cost quotation, ensuring that our clients have a single trusted partner throughout the entire project lifecycle. We pride ourselves on delivering not just drawings, but complete solutions — where every line, material, and structural detail is chosen with purpose.
+
+              Over the years, we have cultivated a reputation for design excellence, technical accuracy, and client-centered service. Every structure we design is a statement of our commitment: timeless aesthetics, structural integrity, and spaces that tell a story. For us, each project is not just a commission — it’s a collaboration, an opportunity to create something extraordinary together.
+                </p>
+              <h2 class="text-2xl font-semibold mb-6" style="margin-top:2rem;">Our Mission</h2>
+              <p>
+                Our mission is to redefine the built environment through innovative, functional, and enduring architectural solutions. We are committed to transforming visions into reality by combining creative design with technical precision, ensuring each project is aesthetically captivating, structurally sound, and environmentally responsible.
+
+                 Through collaboration, integrity, and excellence, we aim to serve as a trusted partner to our clients — delivering architecture that not only meets present needs but also inspires future generations.
+                </p>
+            </div>
+          </section>
+        `;
+        setTimeout(() => setSectionBg('about', 'about-bg.jpg'), 0);
+      } else if (page === 'services') {
+        main.innerHTML = `
+          <section class="services">
+            <h1 class="text-4xl font-bold text-center mb-12">Our Services</h1>
+            <div class="grid-3">
+              <div class="card">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-2xl font-semibold">Architectural Design</h3>
+                <p>Complete architectural design services from concept to construction documents, including 3D modeling and visualization.</p>
+                <ul>
+                  Function
+                  <li>Ensure compliance with design standards and regulations
+                  <li>Plan interior and exterior spaces for efficiency and comfort.</li>
+                  <li>Integrate environmental and sustainability considerations.</li>
+                  <li>Develop conceptual and detailed building designs.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-2xl font-semibold">Structural design</h3>
+                <p>We design the structural framework of buildings and infrastructure to ensure safety, stability, and durability.</p>
+                <ul>
+                  <li>Analyze structural systems for efficiency and safety.</li>
+                  <li>Develop detailed structural drawings and specifications.</li>
+                  <li>Coordinate with other disciplines for integrated design.</li>
+                  <li>Ensure compliance with building codes and regulations.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-2xl font-semibold">Civil works consultation</h3>
+                <p>We provide expert guidance for construction projects, from site preparation to infrastructure development</p>
+                <ul>
+                  <li>Advise on site planning, grading, and drainage.</li>
+                  <li>Recommend suitable construction methods and materials.</li>
+                  <li>Ensure compliance with local regulations and environmental requirements.</li>
+                  <li>Assist in coordinating different phases of civil works projects..</li>
+                </ul>
+              </div>
+               <div class="card">
+                <div class="text-4xl mb-4">🏗️</div>
+                <h3 class="text-2xl font-semibold">Quotation</h3>
+                <p>We provide detailed quotations for all our services, ensuring transparency and clarity in pricing.</p>
+                <ul>
+                  <li>Break down costs for materials, labor, and equipment.</li>
+                  <li>Provide detailed quotations for client approval.</li>
+                  <li>Analyze project drawings and specifications to determine costs.</li>
+                  <li>Update cost estimates based on design or scope changes.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        `;
+        setTimeout(() => setSectionBg('services', 'services-bg.jpg'), 0);
+      } else if (page === 'projects') {
+        main.innerHTML = `
+          <section class="projects">
+            <h1 class="text-4xl font-bold text-center mb-12">Our Projects</h1>
+            <div class="tabs">
+              <button class="tab-btn active" onclick="showProjectsTab('all', this)">All</button>
+              <button class="tab-btn" onclick="showProjectsTab('residential', this)">Residential</button>
+              <button class="tab-btn" onclick="showProjectsTab('commercial', this)">Commercial</button>
+              <button class="tab-btn" onclick="showProjectsTab('industrial', this)">Industrial</button>
+              <button class="tab-btn" onclick="showProjectsTab('renovation', this)">Renovation</button>
+            </div>
+            <div id="projects-list"></div>
+          </section>
+        `;
+        setTimeout(() => setSectionBg('projects', 'projects-bg.jpg'), 0);
+        showProjectsTab('all', document.querySelector('.tab-btn'));
+      } else if (page === 'team') {
+        main.innerHTML = `
+          <section class="team">
+            <h1 class="text-4xl font-bold text-center mb-12">Our Professional Team</h1>
+            <div class="grid-3">
+              <div class="card" style="text-align:center;">
+                <div class="text-8xl mb-4">👨‍💼<div><img src="https://github.com/Dennis2148/sirian-web-imgs/blob/main/CEO%20art.JPG?raw=true" class="portrait-image"></div></div>
+                <h3 class="text-xl font-semibold mb-2">Ian Masai</h3>
+                <p>CEO & Principal Engineer/Head of Architecture </p>
+              </div>
+              <div class="card" style="text-align:center;">
+                <div class="text-8xl mb-4">👩‍💼<div><img src="https://github.com/Dennis2148/sirian-web-imgs/blob/main/IMG-20250522-WA0003.jpg?raw=true" class="portrait-image"></div></div>
+                <h3 class="text-xl font-semibold mb-2">Victor Muthwii</h3>
+                <p>Structural Engineer</p>
+              </div>
+              <div class="card" style="text-align:center;">
+                <div class="text-8xl mb-4">👨‍🔧<div><img src="https://github.com/Dennis2148/sirian-web-imgs/blob/main/IMG_20250510_164541.jpg?raw=true" class="portrait-image"></div></div>
+                <h3 class="text-xl font-semibold mb-2">Dennis Musyoka</h3>
+                <p>Civil Engineer</p>
+              </div>
+            </div>
+          </section>
+        `;
+        setTimeout(() => setSectionBg('team', 'team-bg.jpg'), 0);
+      } else if (page === 'feedback') {
+        main.innerHTML = `
+          <section class="feedback">
+            <h1 class="text-4xl font-bold text-center mb-12">Client Feedback</h1>
+            <div class="grid-3">
+              <div class="card">
+                <div>⭐⭐⭐⭐⭐</div>
+                <p>"We needed an office space that inspired creativity, and Sirian Architectural Design and consultant company delivered beyond expectations. The architectural detailing makes our building stand out while still being functional for daily operations."</p>
+                <div class="border-t" style="margin-top:1rem;padding-top:1rem;">
+                  <div class="font-semibold">Robert Odiek</div>
+                  <div class="text-sm">Office Complex</div>
+                </div>
+              </div>
+              <div class="card">
+                <div>⭐⭐⭐⭐⭐</div>
+                <p>"Sirian Architectural Design transformed our vision into a masterpiece. The proportions, symmetry, and façade detailing give our mansion a timeless elegance that stands out in the entire neighborhood"</p>
+                <div class="border-t" style="margin-top:1rem;padding-top:1rem;">
+                  <div class="font-semibold">David Mwendwa</div>
+                  <div class="text-sm">Luxury mansion Architecture</div>
+                </div>
+              </div>
+              <div class="card">
+                <div>⭐⭐⭐⭐⭐</div>
+                <p>"The team at Sirian blended classic architecture with modern function beautifully. Our heritage-style mansion feels grand yet livable, with intricate detailing that tells a story in every room"</p>
+                <div class="border-t" style="margin-top:1rem;padding-top:1rem;">
+                  <div class="font-semibold">Caleb Hamisi</div>
+                  <div class="text-sm">Mansion/ Architecture work</div>
+                </div>
+              </div>
+
+               <div class="card">
+                <div>⭐⭐⭐⭐⭐</div>
+                <p>"Sirian designed our hilltop villa to embrace its surroundings — every window frames a view, and every level flows seamlessly. It’s architecture that feels alive with the landscape."</p>
+                <div class="border-t" style="margin-top:1rem;padding-top:1rem;">
+                  <div class="font-semibold">Elvis Munene</div>
+                  <div class="text-sm">Architecture work</div>
+                </div>
+              </div>
+
+
+               <div class="card">
+                <div>⭐⭐⭐⭐⭐</div>
+                <p>"Sirian designed our hilltop villa to embrace its surroundings — every window frames a view, and every level flows seamlessly. It’s architecture that feels alive with the landscape"</p>
+                <div class="border-t" style="margin-top:1rem;padding-top:1rem;">
+                  <div class="font-semibold">Nicholas Lang'at</div>
+                  <div class="text-sm">Architecture work</div>
+                </div>
+              </div>
+
+
+               <div class="card">
+                <div>⭐⭐⭐⭐⭐</div>
+                <p>"Sirian created a coastal villa where architecture and nature are in perfect dialogue. The structure feels airy and open, yet the detailing is precise and refined"</p>
+                <div class="border-t" style="margin-top:1rem;padding-top:1rem;">
+                  <div class="font-semibold">Hassan Bakari</div>
+                  <div class="text-sm">Structural design work</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+        setTimeout(() => setSectionBg('feedback', 'feedback-bg.jpg'), 0);
+      } else if (page === 'updates') {
+        main.innerHTML = `
+          <section class="updates">
+            <h1 class="text-4xl font-bold text-center mb-12">Industry Updates & Insights</h1>
+            <div class="card" style="margin-bottom:2rem;">
+              <img src="https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro25.jpeg?raw=true" alt="3D Printing" class="project-img">
+              <h2 class="text-2xl font-semibold mb-2">Latest 3D Printing Technology in Construction</h2>
+              <span class="text-sm">2025-01-15</span>
+              <p>Exploring how 3D printing is revolutionizing construction methods and reducing costs.</p>
+            </div>
+            <div class="card" style="margin-bottom:2rem;">
+              <img src="https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro26.jpeg?raw=true" alt="Sustainable Materials" class="project-img">
+              <h2 class="text-2xl font-semibold mb-2">Sustainable Building Materials Trends</h2>
+              <span class="text-sm">2025-01-10</span>
+              <p>New eco-friendly materials that are changing the construction industry landscape.</p>
+            </div>
+            <div class="card">
+              <img src="https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro27.jpeg?raw=true" alt="Smart Building" class="project-img">
+              <h2 class="text-2xl font-semibold mb-2">Smart Building Technologies Integration</h2>
+              <span class="text-sm">2025-01-05</span>
+              <p>IoT and smart systems integration in modern construction projects.</p>
+            </div>
+          </section>
+        `;
+        setTimeout(() => setSectionBg('updates', ''), 0);
+      } else if (page === 'contact') {
+        main.innerHTML = `
+
+          <div>
+                       <form
+                    action="https://formspree.io/f/xzzvogby"
+                    method="POST"
+                    >
+             <section class="contact">
+            <h1 class="text-4xl font-bold text-center mb-12">Contact Sirian Architectural Design and consultant company</h1>
+            <div style="max-width:700px;margin:0 auto;">
+              <form id="contact-form">
+                <div style="margin-bottom:1rem;">
+                  <label>Name</label><br>
+                  <input type="text" name="Name" required style="width:100%;padding:0.75rem;border-radius:0.5rem;border:1px solid #ccc;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                  <label>Email</label><br>
+                  <input type="email" name="E-mail" required style="width:100%;padding:0.75rem;border-radius:0.5rem;border:1px solid #ccc;">
+                </div>
+                 
+                <div style="margin-bottom:1rem;">
+                  <label>Phone number</label><br>
+                  <input type="tel" name="Phone" required style="width:100%;padding:0.75rem;border-radius:0.5rem;border:1px solid #ccc;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                  <label>Project Type</label><br>
+                  <select name="Project" required style="width:100%;padding:0.75rem;border-radius:0.5rem;border:1px solid #ccc;">
+                    <option>Architectural design</option>
+                    <option>Civil works & consultation</option>
+                    <option>Structural design</option>
+                    <option>Quotation</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div style="margin-bottom:1rem;">
+                  <label>Message</label><br>
+                  <textarea name="Message" rows="4" required style="width:100%;padding:0.75rem;border-radius:0.5rem;border:1px solid #ccc;"></textarea>
+                </div>
+                <button class="btn" type="submit">Send Message</button>
+              </form>
+              <div id="contact-success" style="display:none;color:green;margin-top:1rem;text-align:center;">
+                Thank you for contacting us! We will get back to you soon.
+              </div>
+            </div>
+          </section>
+          </form>
+          </div>
+        `;
+        setTimeout(() => setSectionBg('contact', 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/img1%20(2).png?raw=true'), 0);
+        // Add form handler
+        setTimeout(() => {
+          const contactForm = document.getElementById('contact-form');
+          if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+              e.preventDefault();
+              document.getElementById('contact-success').style.display = 'block';
+              contactForm.reset();
+            });
+          }
+        }, 0);
+      } else {
+        main.innerHTML = `<div style="padding:4rem;text-align:center;">Page not found</div>`;
+      }
+    }
+
+    // Projects tab logic with sample images
+    function showProjectsTab(tab, btn) {
+      const projects = [
+        { title: 'Modern Office Complex', category: 'commercial', image: '🏢', description: 'State-of-the-art office building with sustainable features.', img: 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro1.jpeg?raw=true' },
+        { title: 'Luxury Residential Villa', category: 'residential', image: '🏡', description: 'Custom-designed luxury villa with panoramic views.', img: 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro10.jpeg?raw=true' },
+        { title: 'Manufacturing Plant', category: 'industrial', image: '🏭', description: 'Large-scale industrial facility with advanced systems.', img: 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro3.jpeg?raw=true' },
+        { title: 'Historic Building Restoration', category: 'renovation', image: '🏛️', description: 'Careful restoration of century-old building.', img: 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro5.jpeg?raw=true' },
+        { title: 'Shopping Center', category: 'commercial', image: '🏬', description: 'Modern retail complex with entertainment facilities.', img: 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro6.jpeg?raw=true' },
+        { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img: 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro7.jpeg?raw=true' },
+        { title: 'Warehouse Facility', category: 'industrial', image: '🏗️', description: 'Advanced logistics and storage facility.', img: 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro8.jpeg?raw=true' },
+        { title: 'School Renovation', category: 'renovation', image: '🏫', description: 'Complete renovation of educational facility.', img: 'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro9.jpeg?raw=true' },
+        { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro12.jpeg?raw=true'},
+         { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro13.jpeg?raw=true'},
+         { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro14.jpeg?raw=true'},
+          { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro15.jpeg?raw=true'},
+           { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro16.jpeg?raw=true'},
+            { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro17.jpeg?raw=true'},
+             { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro18.jpeg?raw=true'},
+              { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro21.jpeg?raw=true'},
+               { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro22.jpeg?raw=true'},
+                { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro23.jpeg?raw=true'},
+                 { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro25.jpeg?raw=true'},
+                  { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro26.jpeg?raw=true'},
+                   { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro27.jpeg?raw=true'},
+                    { title: 'Residential Apartment Complex', category: 'residential', image: '🏘️', description: 'Multi-story residential development with amenities.', img:'https://github.com/Dennis2148/sirian-web-imgs/blob/main/pro28.jpeg?raw=true'},
+
+      ];
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      let filtered = projects;
+      if (tab !== 'all') filtered = projects.filter(p => p.category === tab);
+      document.getElementById('projects-list').innerHTML = `
+        <div class="grid-3">
+          ${filtered.map(p => `
+            <div class="card" style="text-align:center;">
+              <img src="${p.img}" alt="${p.title}" class="project-img">
+              <div class="text-6xl">${p.image}</div>
+              <h3 class="font-semibold mb-2">${p.title}</h3>
+              <p class="text-sm mb-2">${p.description}</p>
+              <span style="display:inline-block;padding:0.25rem 0.75rem;background:#007bff22;color:#007bff;border-radius:0.5rem;font-size:0.85rem;">${p.category}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Initial page load
+    showPage('home');
+  </script>
+</body>
+</html>
